@@ -1,7 +1,6 @@
 """
 MSSQL DB access via pyodbc. No dependency on settings or sync project.
 """
-import pyodbc
 from typing import Any, List, Optional
 
 from pynop.config import get_connection_string
@@ -10,8 +9,6 @@ from pynop.config import get_connection_string
 class DB:
     """Single MSSQL connection (pyodbc)."""
 
-    _conn: Optional[pyodbc.Connection] = None
-    _cursor: Optional[pyodbc.Cursor] = None
 
     def __init__(
         self,
@@ -22,29 +19,34 @@ class DB:
         db_username: str = "",
         db_password: str = "",
     ):
-        if connection_dict is not None:
-            conn_str = get_connection_string(connection_dict)
-            print(conn_str)
-        else:
-            print('Using default connection parameters:')
-            from pynop.config import PYODBC_MSSQL_CONNECTION_STRING, PYODBC_MSSQL_DRIVER
-            conn_str = PYODBC_MSSQL_CONNECTION_STRING.format(
-                driver=PYODBC_MSSQL_DRIVER,
-                server=db_server,
-                database=db_name,
-                username=db_username,
-                password=db_password,
-            )
+        if connection_dict is None:
+            connection_dict = dict(db_server=db_server, db_name=db_name,
+                                   db_username=db_username, db_password=db_password)
+        conn_str = get_connection_string(connection_dict)
+        import pyodbc
+
         self._conn = pyodbc.connect(conn_str)
-        self._cursor = self._conn.cursor()
+        try:
+            self._cursor = self._conn.cursor()
+        except BaseException:
+            self._conn.close()
+            raise
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
 
     def close(self) -> None:
-        if self._cursor:
-            self._cursor.close()
-            self._cursor = None
-        if self._conn:
-            self._conn.close()
-            self._conn = None
+        cursor, self._cursor = self._cursor, None
+        conn, self._conn = self._conn, None
+        try:
+            if cursor is not None:
+                cursor.close()
+        finally:
+            if conn is not None:
+                conn.close()
 
 
 class AutoDao:
@@ -63,15 +65,20 @@ class AutoDao:
         db_username: str = "",
         db_password: str = "",
     ):
-        if connection_dict is not None:
-            self.db = DB(connection_dict=connection_dict)
-        else:
-            self.db = DB(
-                db_server=db_server,
-                db_name=db_name,
-                db_username=db_username,
-                db_password=db_password,
-            )
+        if connection_dict is None:
+            connection_dict = dict(db_engine=db_engine, db_server=db_server,
+                                   db_name=db_name, db_username=db_username,
+                                   db_password=db_password)
+        self.db = DB(connection_dict)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def close(self) -> None:
+        self.db.close()
 
     def get_hashmap(self, sql: str, param: Optional[List[Any]] = None) -> dict:
         param = param or []

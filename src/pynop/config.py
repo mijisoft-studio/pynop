@@ -1,57 +1,56 @@
-"""
-Connection config for NopCommerce (and generic MSSQL) DB.
-No dependency on any external settings module; use env vars or pass a dict.
-"""
+"""SQL Server connection settings. Never log the returned string."""
 import os
-from typing import Any, Optional
+from typing import Any
 
-# Default ODBC driver name
 PYODBC_MSSQL_DRIVER = "ODBC Driver 17 for SQL Server"
-PYODBC_MSSQL_CONNECTION_STRING = (
-    "DRIVER={{{driver}}};SERVER={server};DATABASE={database};UID={username};PWD={password}"
-)
+
+
+class ConfigurationError(ValueError):
+    """A missing or unsupported database setting."""
 
 
 def get_connection_dict_from_env(prefix: str = "NOP_DB") -> dict[str, Any]:
-    """
-    Build a connection dict from environment variables.
-    Variables: {PREFIX}_ENGINE, _SERVER, _NAME, _USERNAME, _PASSWORD, or _DSN.
-    """
-    engine = os.environ.get(f"{prefix}_ENGINE", "MSSQL").strip()
-    server = os.environ.get(f"{prefix}_SERVER", "192.168.253.223").strip()
-    database = os.environ.get(f"{prefix}_NAME", "NOPCommerce").strip()
-    username = os.environ.get(f"{prefix}_USERNAME", "sa").strip()
-    password = os.environ.get(f"{prefix}_PASSWORD", "").strip()
-    dsn = os.environ.get(f"{prefix}_DSN", "").strip()
+    """A named DSN or full ODBC string takes precedence over SQL auth."""
+    def setting(key, default=""):
+        return os.getenv(f"{prefix}_{key}", default).strip()
 
-    if dsn:
-        return {
-            "db_engine": "DSN",
-            "db_server": dsn,
-            "db_name": "",
-            "db_username": "",
-            "db_password": "",
-        }
+    dsn = setting("DSN")
     return {
-        "db_engine": engine,
-        "db_server": server,
-        "db_name": database,
-        "db_username": username,
-        "db_password": password,
+        "db_engine": "DSN" if dsn else setting("ENGINE", "MSSQL"),
+        "db_server": dsn or setting("SERVER"),
+        "db_name": "" if dsn else setting("NAME"),
+        "db_username": "" if dsn else setting("USERNAME"),
+        "db_password": "" if dsn else os.getenv(f"{prefix}_PASSWORD", ""),
+        "db_driver": setting("DRIVER", PYODBC_MSSQL_DRIVER),
     }
 
 
+def _quote(value: str) -> str:
+    if "\x00" in value:
+        raise ConfigurationError("ODBC settings cannot contain null characters.")
+    return "{" + value.replace("}", "}}") + "}"
+
+
 def get_connection_string(conn: dict[str, Any], driver: str = PYODBC_MSSQL_DRIVER) -> str:
-    """Build pyodbc connection string from connection dict."""
-    engine = (conn.get("db_engine") or "MSSQL").strip()
+    """Validate settings and escape individual ODBC values."""
+    engine = (conn.get("db_engine") or "MSSQL").strip().upper()
     if engine == "DSN":
-        return conn.get("db_server") or ""
+        dsn = (conn.get("db_server") or "").strip()
+        if not dsn or "\x00" in dsn:
+            raise ConfigurationError("Set NOP_DB_DSN to a DSN name or ODBC string.")
+        return dsn if "=" in dsn else "DSN=" + _quote(dsn)
     if engine != "MSSQL":
-        raise ValueError(f"Unsupported db_engine: {engine}. Only MSSQL and DSN are supported.")
-    return PYODBC_MSSQL_CONNECTION_STRING.format(
-        driver=driver,
-        server=conn.get("db_server", ""),
-        database=conn.get("db_name", ""),
-        username=conn.get("db_username", ""),
-        password=conn.get("db_password", ""),
-    )
+        raise ConfigurationError("Use MSSQL or DSN for db_engine.")
+    fields = {
+        "DRIVER": conn.get("db_driver") or driver,
+        "SERVER": conn.get("db_server"),
+        "DATABASE": conn.get("db_name"),
+        "UID": conn.get("db_username"),
+        "PWD": conn.get("db_password"),
+    }
+    if not all(fields.values()):
+        raise ConfigurationError(
+            "Set NOP_DB_SERVER, NOP_DB_NAME, NOP_DB_USERNAME and NOP_DB_PASSWORD "
+            "or supply NOP_DB_DSN."
+        )
+    return ";".join(f"{key}={_quote(value)}" for key, value in fields.items())
