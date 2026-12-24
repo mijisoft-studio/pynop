@@ -1,59 +1,79 @@
-# pynop-cli
+# PyNop
 
-Python NopCommerce CLI and database access for MSSQL (pyodbc). Extracted from the sync project for standalone use.
+**Python tools for nopCommerce on Microsoft SQL Server**
 
-## Features
+Check connectivity before an ETL run, look up a product by SKU, or query catalog data from a Python script. PyNop connects directly to SQL Server through `pyodbc`.
 
-- **DB layer**: `AutoDao` and `DB` for MSSQL (pyodbc) with parameterized queries.
-- **NopCommerce helpers**: `NopTool`, `NopData`, `NopQuery` for product, category, picture, manufacturer, and related Nop entities.
-- **CLI**: `nopcommerce` command for quick queries and inspections.
+[User guide](docs/user-guide.md) · [Python example](#query-a-product-from-python) · [Compatibility](#compatibility) · [Report an issue](https://github.com/mijisoft-studio/pynop/issues)
 
-## Installation
+| Use | Name |
+| --- | --- |
+| Python distribution | `pynop-cli` |
+| Python import | `pynop` |
+| Terminal command | `nopcommerce` |
 
-```bash
-pip install -e .
-# or from PyPI (when published): pip install pynop-cli
+## Quick start on Windows
+
+Install Python 3.9 or later and a Microsoft ODBC driver for SQL Server. Run these commands in PowerShell from the repository root. The virtual environment keeps this checkout separate from other packages that use the same Python import name.
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\nopcommerce.exe --help
 ```
 
-Requires **ODBC Driver 17 for SQL Server** (or compatible) and a working MSSQL instance.
+> [!WARNING]
+> Version 0.1.0 prints the ODBC connection string. Use a password-free connection with a read-only staging account. Keep terminal output private and exclude it from shared logs. Set the connection explicitly before running any database command.
 
-## Configuration
+Replace `CatalogReader` with a SQL Server DSN configured for Windows authentication. The `DSN=` prefix is required in this example.
 
-Connection is via a config dict or environment variables.
+```powershell
+$env:NOP_DB_DSN = "DSN=CatalogReader;Trusted_Connection=yes;"
+$nop = ".\.venv\Scripts\nopcommerce.exe"
+& $nop ping
+& $nop product list --limit 10
+& $nop product get-by-sku "MY-SKU"
+```
 
-**Config dict** (e.g. when used from another app):
+A successful ping prints `OK`. The list command returns product IDs, SKUs and names. Replace `MY-SKU` with a SKU from that list to inspect its product row.
+
+## Query a product from Python
+
+Save this as `lookup.py` and run it in the same PowerShell session with `.\.venv\Scripts\python.exe lookup.py`. Replace the example SKU first.
 
 ```python
-from pynop import AutoDao, NopTool, NopData
+import os
 
-config = {
-    "db_engine": "MSSQL",
-    "db_server": "your-server",
-    "db_name": "NOPCommerce",
-    "db_username": "sa",
-    "db_password": "secret",
-}
-dao = AutoDao(config)
-# Optional: set as default for NopTool
-NopTool.set_dao(dao)
+from pynop import AutoDao
+from pynop.config import get_connection_dict_from_env
+
+if not os.environ.get("NOP_DB_DSN", "").strip():
+    raise SystemExit("Set NOP_DB_DSN before connecting.")
+
+dao = AutoDao(get_connection_dict_from_env())
+try:
+    row = dao.get_one_row_dict(
+        "SELECT TOP (1) Id, Sku, Name, Price FROM Product WHERE Sku = ? ORDER BY Id",
+        ["MY-SKU"],
+    )
+    print(row if row is not None else "SKU not found")
+finally:
+    dao.db.close()
 ```
 
-**Environment variables** (for CLI or standalone scripts):
+## Compatibility
 
-- `NOP_DB_SERVER`, `NOP_DB_NAME`, `NOP_DB_USERNAME`, `NOP_DB_PASSWORD`
-- Or `NOP_DB_DSN` for DSN-based connection.
+| Capability | Repository version 0.1.0 | Review build 0.3.0rc1 |
+| --- | --- | --- |
+| Ping, product list and SKU lookup | Available | Available |
+| Default product list size | All rows | 50 rows |
+| JSON output and schema checks | Unavailable | Available |
+| Version-aware catalog writes | Legacy SQL templates only | Experimental |
+| Customer, order and warehouse API | Unavailable | Selected operations |
 
-## CLI
+The separate review build compares column names across nopCommerce 4.20–4.90. Live SQL Server validation is pending. Installing this checkout does not install the review build.
 
-```bash
-nopcommerce product get-by-sku MY-SKU
-nopcommerce product list --limit 10
-nopcommerce ping
-```
-
-## Use from sync project
-
-In the sync repo, install this package and use a thin adapter in `core/db.py` that imports `AutoDao` from `pynop` and passes `DB_CONFIG[env][db_type]` so existing `AutoDao("nop")` / `AutoDao("staging")` calls keep working.
+For automation, duplicate SKUs, Linux setup and release-specific examples, see the [full user guide](docs/user-guide.md).
 
 ## License
 
