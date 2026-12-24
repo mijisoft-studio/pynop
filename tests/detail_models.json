@@ -1,0 +1,210 @@
+{
+  "Picture": [
+    {
+      "names": "AltAttribute Id IsNew MimeType SeoFilename TitleAttribute VirtualPath",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "PictureBinary": [
+    {
+      "names": "BinaryData Id PictureId",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "Product_Picture_Mapping": [
+    {
+      "names": "DisplayOrder Id PictureId ProductId",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "ProductAttribute": [
+    {
+      "names": "Description Id Name",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "Product_ProductAttribute_Mapping": [
+    {
+      "names": "AttributeControlTypeId ConditionAttributeXml DefaultValue DisplayOrder Id IsRequired ProductAttributeId ProductId TextPrompt ValidationFileAllowedExtensions ValidationFileMaximumSize ValidationMaxLength ValidationMinLength",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "ProductAttributeValue": [
+    {
+      "names": "AssociatedProductId AttributeValueTypeId ColorSquaresRgb Cost CustomerEntersQty DisplayOrder Id ImageSquaresPictureId IsPreSelected Name PictureId PriceAdjustment PriceAdjustmentUsePercentage ProductAttributeMappingId Quantity WeightAdjustment",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "PredefinedProductAttributeValue": [
+    {
+      "names": "Cost DisplayOrder Id IsPreSelected Name PriceAdjustment PriceAdjustmentUsePercentage ProductAttributeId WeightAdjustment",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "ProductAttributeCombination": [
+    {
+      "names": "AllowOutOfStockOrders AttributesXml Gtin Id ManufacturerPartNumber NotifyAdminForQuantityBelow OverriddenPrice PictureId ProductId Sku StockQuantity",
+      "versions": [
+        "4.20",
+        "4.30"
+      ]
+    },
+    {
+      "names": "AllowOutOfStockOrders AttributesXml Gtin Id ManufacturerPartNumber MinStockQuantity NotifyAdminForQuantityBelow OverriddenPrice PictureId ProductId Sku StockQuantity",
+      "versions": [
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "SpecificationAttribute": [
+    {
+      "names": "DisplayOrder Id Name",
+      "versions": [
+        "4.20",
+        "4.30"
+      ]
+    },
+    {
+      "names": "DisplayOrder Id Name SpecificationAttributeGroupId",
+      "versions": [
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "SpecificationAttributeOption": [
+    {
+      "names": "ColorSquaresRgb DisplayOrder Id Name SpecificationAttributeId",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "Product_SpecificationAttribute_Mapping": [
+    {
+      "names": "AllowFiltering AttributeTypeId CustomValue DisplayOrder Id ProductId ShowOnProductPage SpecificationAttributeOptionId",
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "SpecificationAttributeGroup": [
+    {
+      "names": "DisplayOrder Id Name",
+      "versions": [
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "ProductAttributeValuePicture": [
+    {
+      "names": "Id PictureId ProductAttributeValueId",
+      "versions": [
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ],
+  "ProductAttributeCombinationPicture": [
+    {
+      "names": "Id PictureId ProductAttributeCombinationId",
+      "versions": [
+        "4.70",
+        "4.80",
+        "4.90"
+      ]
+    }
+  ]
+}

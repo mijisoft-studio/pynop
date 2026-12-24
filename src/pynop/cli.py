@@ -1,93 +1,124 @@
-"""
-CLI entry point for nopcommerce. Use config from env (NOP_DB_*).
-"""
+"""Read-only catalog commands for nopCommerce."""
 import argparse
-import os
+import json
 import sys
 
-
-def _ensure_config():
-    from pynop.config import get_connection_dict_from_env
-    conn = get_connection_dict_from_env("NOP_DB")
-    if not conn.get("db_server") and not conn.get("db_name"):
-        if os.environ.get("NOP_DB_DSN"):
-            return conn
-        print("Set NOP_DB_SERVER, NOP_DB_NAME, NOP_DB_USERNAME, NOP_DB_PASSWORD (or NOP_DB_DSN).", file=sys.stderr)
-        sys.exit(1)
-    return conn
+from pynop import AutoDao, __version__
+from pynop.catalog_schema import inspect_catalog, inspect_store
+from pynop.product_schema import PROFILES, inspect_product
+from pynop.config import ConfigurationError, get_connection_dict_from_env
 
 
-def cmd_ping(_args):
-    """Test DB connection."""
-    from pynop.db import AutoDao
-    conn = _ensure_config()
-    dao = AutoDao(conn)
-    v = dao.get_one_value("SELECT 1")
-    print("OK" if v == 1 else "Unexpected result")
-    dao.db.close()
+def _limit(value):
+    number = int(value)
+    if number < 0:
+        raise argparse.ArgumentTypeError("limit must be zero or greater")
+    return number
 
 
-def cmd_product_get_by_sku(args):
-    """Get product by SKU."""
-    from pynop.db import AutoDao
-    conn = _ensure_config()
-    dao = AutoDao(conn)
-    sql = "SELECT * FROM Product WHERE Sku = ?"
-    row = dao.get_one_row_dict(sql, [args.sku])
-    dao.db.close()
-    if not row:
-        print("Not found", file=sys.stderr)
-        sys.exit(1)
-    for k, v in sorted(row.items()):
-        print(f"  {k}: {v}")
+def _parser():
+    parser = argparse.ArgumentParser(prog="nopcommerce", description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("ping", help="Check SQL Server connectivity")
+    schema = commands.add_parser("schema", help="Compare Product columns with known releases")
+    schema.add_argument("--catalog", action="store_true", help="Check all seven catalog tables")
+    schema.add_argument("--details", action="store_true",
+                        help="Check the catalog plus pictures, attributes and specifications")
+    schema.add_argument("--all", action="store_true", help="Include orders, customers and inventory")
+    schema.add_argument("--expect", choices=tuple(PROFILES), help="Require this series among the matches")
+    schema.add_argument("--json", action="store_true", help="Emit JSON for automation")
+    product = commands.add_parser("product", help="Inspect catalog products")
+    actions = product.add_subparsers(dest="action", required=True)
+    get = actions.add_parser("get-by-sku", help="Find one product by SKU")
+    get.add_argument("sku")
+    listing = actions.add_parser("list", help="List products in ID order")
+    listing.add_argument("--limit", type=_limit, default=50, help="Max rows (50 by default, 0 for all)")
+    for action in (get, listing):
+        action.add_argument("--json", action="store_true", help="Emit JSON for automation")
+    return parser
 
 
-def cmd_product_list(args):
-    """List products (SKU, Id) with optional limit."""
-    from pynop.db import AutoDao
-    from pynop.nop_sql import NopQuery
-    conn = _ensure_config()
-    dao = AutoDao(conn)
-    rows, cols = dao.get_rows_and_keys(
-        "SELECT Id, Sku, Name FROM Product ORDER BY Id",
-        count=args.limit or 0
-    )
-    dao.db.close()
-    for row in rows:
-        d = dict(zip(cols, row))
-        print(d.get("Id"), d.get("Sku"), d.get("Name", "")[:50])
-
-
-def main():
-    print('Hello World')
-    parser = argparse.ArgumentParser(prog="nopcommerce", description="NopCommerce DB CLI")
-    sub = parser.add_subparsers(dest="command", help="Command")
-
-    p_ping = sub.add_parser("ping", help="Test connection")
-    p_ping.set_defaults(func=cmd_ping)
-
-    p_product = sub.add_parser("product", help="Product commands")
-    p_product_sub = p_product.add_subparsers(dest="subcommand")
-    p_get = p_product_sub.add_parser("get-by-sku", help="Get product by SKU")
-    p_get.add_argument("sku", help="Product SKU")
-    p_get.set_defaults(func=cmd_product_get_by_sku)
-    p_list = p_product_sub.add_parser("list", help="List products")
-    p_list.add_argument("--limit", type=int, default=0, help="Max rows (0 = all)")
-    p_list.set_defaults(func=cmd_product_list)
-
-    args = parser.parse_args()
-    if not args.command:
-        parser.print_help()
+def _print_table(table, detail):
+    if "absent_in" in detail and "error" not in detail:
+        print(f"{table} not required for matching releases")
         return
-    if args.command == "product" and not getattr(args, "subcommand", None):
-        p_product.print_help()
-        return
-    func = getattr(args, "func", None)
-    if func:
-        func(args)
+    print(f"{table} column matches:", ", ".join(detail["candidates"]) or detail.get("error", "none"))
+    if "absent_in" in detail:
+        print("  Not expected in", ", ".join(detail["absent_in"]))
+    if "cart_price" in detail:
+        print("CartPrice:", "present" if detail["cart_price"] else "absent")
+    for version, diff in detail["closest"].items():
+        print(version, "missing:", ", ".join(diff["missing"]) or "-",
+              "extra:", ", ".join(diff["extra"]) or "-")
+
+
+def _run(args, dao):
+    if args.command == "ping":
+        if dao.get_one_value("SELECT 1") != 1:
+            print("Unexpected result", file=sys.stderr)
+            return 1
+        print("OK")
+    elif args.command == "schema":
+        if args.all:
+            report = inspect_store(dao)
+        elif args.catalog or args.details:
+            report = inspect_catalog(dao, details=args.details)
+        else:
+            report = inspect_product(dao)
+        if args.json:
+            print(json.dumps(report))
+        elif args.all or args.catalog or args.details:
+            for table, detail in report["tables"].items():
+                _print_table(table, detail)
+            print("Common releases:", ", ".join(report["candidates"]) or "none")
+        else:
+            _print_table("Product", report)
+        if args.expect and args.expect not in report["candidates"]:
+            print(f"Schema does not match {args.expect}", file=sys.stderr)
+            return 1
+        return 0 if report["candidates"] else 1
+    elif args.action == "get-by-sku":
+        row = dao.get_one_row_dict("SELECT TOP (1) * FROM Product WHERE Sku = ? ORDER BY Id", [args.sku])
+        if row is None:
+            print("Not found", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(row, default=str))
+        else:
+            for key, value in sorted(row.items()):
+                print(f"  {key}: {value}")
     else:
-        parser.print_help()
+        top = "TOP (?) " if args.limit else ""
+        rows = dao.get_list(f"SELECT {top}Id, Sku, Name FROM Product ORDER BY Id",
+                            [args.limit] if args.limit else [])
+        if args.json:
+            print(json.dumps(rows, default=str))
+        else:
+            for row in rows:
+                print(row["Id"], row["Sku"], (row["Name"] or "")[:50])
+    return 0
+
+
+def main(argv=None):
+    args = _parser().parse_args(argv)
+    try:
+        config = get_connection_dict_from_env()
+        with AutoDao(config) as dao:
+            return _run(args, dao)
+    except ConfigurationError as error:
+        print(error, file=sys.stderr)
+    except ImportError:
+        print("Install pyodbc and the system ODBC driver manager.", file=sys.stderr)
+    except Exception as error:
+        # Driver messages can contain credentials or connection strings.
+        import pyodbc
+
+        if not isinstance(error, pyodbc.Error):
+            raise
+        print("Database operation failed. Check driver, connection and permissions.", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

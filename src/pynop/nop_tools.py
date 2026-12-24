@@ -3,7 +3,6 @@ from pynop.nop_data import NopData
 from pynop.db import AutoDao
 import os
 
-from slugify import slugify
 
 # Lazy dao: set via set_dao() from sync, or created from NOP_DB_* env on first use.
 _nop_dao = None
@@ -44,7 +43,8 @@ nop_dao = _LazyNopDao()
 
 
 class NopTool:
-    
+    set_dao = staticmethod(set_dao)
+
     def reload_picture_maps():
         NopData.picture_title_map = nop_dao.get_hashmap(NopQuery.GET_ALL_PICTURE_SQL)
         NopData.product_picture_mapping_tbl = nop_dao.get_hashtable(NopQuery.GET_ALL_PRODUCT_PICTURE_MAPPING_SQL)
@@ -162,6 +162,8 @@ class NopTool:
             NopQuery.DELETE_SLUG_SQL, [entity_id, entity_name]
         )
 
+        from slugify import slugify
+
         slug = slugify(name)
 
         nop_dao.update(
@@ -172,6 +174,8 @@ class NopTool:
         return slug
     
     def update_slug(url_record_id, name):
+        from slugify import slugify
+
         slug = slugify(name)
 
         nop_dao.update(

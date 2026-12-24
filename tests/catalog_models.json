@@ -1,0 +1,117 @@
+{
+  "Category": [
+    {
+      "versions": [
+        "4.20",
+        "4.30"
+      ],
+      "names": "AllowCustomersToSelectPageSize CategoryTemplateId CreatedOnUtc Deleted Description DisplayOrder Id IncludeInTopMenu LimitedToStores MetaDescription MetaKeywords MetaTitle Name PageSize PageSizeOptions ParentCategoryId PictureId PriceRanges Published ShowOnHomepage SubjectToAcl UpdatedOnUtc"
+    },
+    {
+      "versions": [
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70"
+      ],
+      "names": "AllowCustomersToSelectPageSize CategoryTemplateId CreatedOnUtc Deleted Description DisplayOrder Id IncludeInTopMenu LimitedToStores ManuallyPriceRange MetaDescription MetaKeywords MetaTitle Name PageSize PageSizeOptions ParentCategoryId PictureId PriceFrom PriceRangeFiltering PriceTo Published ShowOnHomepage SubjectToAcl UpdatedOnUtc"
+    },
+    {
+      "versions": [
+        "4.80"
+      ],
+      "names": "AllowCustomersToSelectPageSize CategoryTemplateId CreatedOnUtc Deleted Description DisplayOrder Id IncludeInTopMenu LimitedToStores ManuallyPriceRange MetaDescription MetaKeywords MetaTitle Name PageSize PageSizeOptions ParentCategoryId PictureId PriceFrom PriceRangeFiltering PriceTo Published RestrictFromVendors ShowOnHomepage SubjectToAcl UpdatedOnUtc"
+    },
+    {
+      "versions": [
+        "4.90"
+      ],
+      "names": "AllowCustomersToSelectPageSize CategoryTemplateId CreatedOnUtc Deleted Description DisplayOrder Id LimitedToStores ManuallyPriceRange MetaDescription MetaKeywords MetaTitle Name PageSize PageSizeOptions ParentCategoryId PictureId PriceFrom PriceRangeFiltering PriceTo Published RestrictFromVendors ShowOnHomepage SubjectToAcl UpdatedOnUtc"
+    }
+  ],
+  "Manufacturer": [
+    {
+      "versions": [
+        "4.20",
+        "4.30"
+      ],
+      "names": "AllowCustomersToSelectPageSize CreatedOnUtc Deleted Description DisplayOrder Id LimitedToStores ManufacturerTemplateId MetaDescription MetaKeywords MetaTitle Name PageSize PageSizeOptions PictureId PriceRanges Published SubjectToAcl UpdatedOnUtc"
+    },
+    {
+      "versions": [
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "AllowCustomersToSelectPageSize CreatedOnUtc Deleted Description DisplayOrder Id LimitedToStores ManuallyPriceRange ManufacturerTemplateId MetaDescription MetaKeywords MetaTitle Name PageSize PageSizeOptions PictureId PriceFrom PriceRangeFiltering PriceTo Published SubjectToAcl UpdatedOnUtc"
+    }
+  ],
+  "Product_Category_Mapping": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "CategoryId DisplayOrder Id IsFeaturedProduct ProductId"
+    }
+  ],
+  "Product_Manufacturer_Mapping": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "DisplayOrder Id IsFeaturedProduct ManufacturerId ProductId"
+    }
+  ],
+  "Store": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50"
+      ],
+      "names": "CompanyAddress CompanyName CompanyPhoneNumber CompanyVat DefaultLanguageId DisplayOrder Hosts Id Name SslEnabled Url"
+    },
+    {
+      "versions": [
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "CompanyAddress CompanyName CompanyPhoneNumber CompanyVat DefaultLanguageId DefaultMetaDescription DefaultMetaKeywords DefaultTitle Deleted DisplayOrder HomepageDescription HomepageTitle Hosts Id Name SslEnabled Url"
+    }
+  ],
+  "StoreMapping": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "EntityId EntityName Id StoreId"
+    }
+  ]
+}

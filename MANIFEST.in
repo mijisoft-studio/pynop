@@ -1,0 +1,7 @@
+include tests/catalog_models.json
+include docs/*.md
+include tests/detail_models.json
+include tests/commerce_models.json
+include CHANGELOG.md RELEASING.md requirements.txt
+include .github/workflows/*.yml
+include tests/verify_staging.py

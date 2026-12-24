@@ -1,0 +1,187 @@
+{
+  "Customer": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50"
+      ],
+      "names": "Active AdminComment AffiliateId BillingAddress_Id CannotLoginUntilDateUtc CreatedOnUtc CustomerGuid Deleted Email EmailToRevalidate FailedLoginAttempts HasShoppingCartItems Id IsSystemAccount IsTaxExempt LastActivityDateUtc LastIpAddress LastLoginDateUtc RegisteredInStoreId RequireReLogin ShippingAddress_Id SystemName Username VendorId"
+    },
+    {
+      "versions": [
+        "4.60",
+        "4.70"
+      ],
+      "names": "Active AdminComment AffiliateId BillingAddress_Id CannotLoginUntilDateUtc City Company CountryId County CreatedOnUtc CurrencyId CustomCustomerAttributesXML CustomerGuid DateOfBirth Deleted Email EmailToRevalidate FailedLoginAttempts Fax FirstName Gender HasShoppingCartItems Id IsSystemAccount IsTaxExempt LanguageId LastActivityDateUtc LastIpAddress LastLoginDateUtc LastName Phone RegisteredInStoreId RequireReLogin ShippingAddress_Id StateProvinceId StreetAddress StreetAddress2 SystemName TaxDisplayTypeId TimeZoneId Username VatNumber VatNumberStatusId VendorId ZipPostalCode"
+    },
+    {
+      "versions": [
+        "4.80",
+        "4.90"
+      ],
+      "names": "Active AdminComment AffiliateId BillingAddress_Id CannotLoginUntilDateUtc City Company CountryId County CreatedOnUtc CurrencyId CustomCustomerAttributesXML CustomerGuid DateOfBirth Deleted Email EmailToRevalidate FailedLoginAttempts Fax FirstName Gender HasShoppingCartItems Id IsSystemAccount IsTaxExempt LanguageId LastActivityDateUtc LastIpAddress LastLoginDateUtc LastName MustChangePassword Phone RegisteredInStoreId RequireReLogin ShippingAddress_Id StateProvinceId StreetAddress StreetAddress2 SystemName TaxDisplayTypeId TimeZoneId Username VatNumber VatNumberStatusId VendorId ZipPostalCode"
+    }
+  ],
+  "CustomerRole": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "Active DefaultTaxDisplayTypeId EnablePasswordLifetime FreeShipping Id IsSystemRole Name OverrideTaxDisplayType PurchasedWithProductId SystemName TaxExempt"
+    }
+  ],
+  "Customer_CustomerRole_Mapping": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "Customer_Id CustomerRole_Id"
+    }
+  ],
+  "Order": [
+    {
+      "versions": [
+        "4.20"
+      ],
+      "names": "AffiliateId AllowStoringCreditCardNumber AuthorizationTransactionCode AuthorizationTransactionId AuthorizationTransactionResult BillingAddressId CaptureTransactionId CaptureTransactionResult CardCvv2 CardExpirationMonth CardExpirationYear CardName CardNumber CardType CheckoutAttributeDescription CheckoutAttributesXml CreatedOnUtc CurrencyRate CustomOrderNumber CustomValuesXml CustomerCurrencyCode CustomerId CustomerIp CustomerLanguageId CustomerTaxDisplayTypeId Deleted Id MaskedCreditCardNumber OrderDiscount OrderGuid OrderShippingExclTax OrderShippingInclTax OrderStatusId OrderSubTotalDiscountExclTax OrderSubTotalDiscountInclTax OrderSubtotalExclTax OrderSubtotalInclTax OrderTax OrderTotal PaidDateUtc PaymentMethodAdditionalFeeExclTax PaymentMethodAdditionalFeeInclTax PaymentMethodSystemName PaymentStatusId PickupAddressId PickupInStore RefundedAmount RewardPointsHistoryEntryId ShippingAddressId ShippingMethod ShippingRateComputationMethodSystemName ShippingStatusId StoreId SubscriptionTransactionId TaxRates VatNumber"
+    },
+    {
+      "versions": [
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "AffiliateId AllowStoringCreditCardNumber AuthorizationTransactionCode AuthorizationTransactionId AuthorizationTransactionResult BillingAddressId CaptureTransactionId CaptureTransactionResult CardCvv2 CardExpirationMonth CardExpirationYear CardName CardNumber CardType CheckoutAttributeDescription CheckoutAttributesXml CreatedOnUtc CurrencyRate CustomOrderNumber CustomValuesXml CustomerCurrencyCode CustomerId CustomerIp CustomerLanguageId CustomerTaxDisplayTypeId Deleted Id MaskedCreditCardNumber OrderDiscount OrderGuid OrderShippingExclTax OrderShippingInclTax OrderStatusId OrderSubTotalDiscountExclTax OrderSubTotalDiscountInclTax OrderSubtotalExclTax OrderSubtotalInclTax OrderTax OrderTotal PaidDateUtc PaymentMethodAdditionalFeeExclTax PaymentMethodAdditionalFeeInclTax PaymentMethodSystemName PaymentStatusId PickupAddressId PickupInStore RedeemedRewardPointsEntryId RefundedAmount RewardPointsHistoryEntryId ShippingAddressId ShippingMethod ShippingRateComputationMethodSystemName ShippingStatusId StoreId SubscriptionTransactionId TaxRates VatNumber"
+    }
+  ],
+  "OrderItem": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "AttributeDescription AttributesXml DiscountAmountExclTax DiscountAmountInclTax DownloadCount Id IsDownloadActivated ItemWeight LicenseDownloadId OrderId OrderItemGuid OriginalProductCost PriceExclTax PriceInclTax ProductId Quantity RentalEndDateUtc RentalStartDateUtc UnitPriceExclTax UnitPriceInclTax"
+    }
+  ],
+  "OrderNote": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "CreatedOnUtc DisplayToCustomer DownloadId Id Note OrderId"
+    }
+  ],
+  "Warehouse": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "AddressId AdminComment Id Name"
+    }
+  ],
+  "ProductWarehouseInventory": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "Id ProductId ReservedQuantity StockQuantity WarehouseId"
+    }
+  ],
+  "StockQuantityHistory": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "CombinationId CreatedOnUtc Id Message ProductId QuantityAdjustment StockQuantity WarehouseId"
+    }
+  ],
+  "Shipment": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40"
+      ],
+      "names": "AdminComment CreatedOnUtc DeliveryDateUtc Id OrderId ShippedDateUtc TotalWeight TrackingNumber"
+    },
+    {
+      "versions": [
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "AdminComment CreatedOnUtc DeliveryDateUtc Id OrderId ReadyForPickupDateUtc ShippedDateUtc TotalWeight TrackingNumber"
+    }
+  ],
+  "ShipmentItem": [
+    {
+      "versions": [
+        "4.20",
+        "4.30",
+        "4.40",
+        "4.50",
+        "4.60",
+        "4.70",
+        "4.80",
+        "4.90"
+      ],
+      "names": "Id OrderItemId Quantity ShipmentId WarehouseId"
+    }
+  ]
+}

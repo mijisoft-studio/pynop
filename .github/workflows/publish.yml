@@ -1,0 +1,37 @@
+name: Publish pynop-cli
+on:
+  push:
+    branches: ['release/0.3.0rc1']
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/release/0.3.0rc1') ||
+      (github.event_name == 'release' && !github.event.release.prerelease && startsWith(github.ref, 'refs/tags/v'))
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/pynop-cli/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+      - name: Verify exact prerelease artifacts
+        if: github.event_name == 'push'
+        run: |
+          test "$(find dist -type f | wc -l)" -eq 2
+          test -f dist/pynop_cli-0.3.0rc1-py3-none-any.whl
+          test -f dist/pynop_cli-0.3.0rc1.tar.gz
+      - uses: pypa/gh-action-pypi-publish@release/v1

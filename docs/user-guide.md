@@ -6,7 +6,7 @@
 
 Use a dedicated virtual environment. Both the standalone `pynop-cli` distribution and a separate distribution called `pynop` use the import name `pynop`. Keep them in separate environments.
 
-For version 0.1.0, follow the [Windows quick start](../README.md#quick-start-on-windows) or use this Linux example from the repository root. Linux requires an ODBC driver manager such as unixODBC and a SQL Server ODBC driver.
+For this prerelease, start with the [installation instructions](../README.md#install). The commands below also cover older 0.1.0 checkouts. On Linux use this example from the repository root. Linux requires an ODBC driver manager such as unixODBC and a SQL Server ODBC driver.
 
 ```bash
 python3 -m venv .venv
@@ -21,7 +21,7 @@ Check the installed distribution from the environment's Python interpreter.
 python -m pip show pynop-cli
 ```
 
-The commands below assume an activated environment. In PowerShell, you can use `& $nop` from the quick start in place of `nopcommerce`.
+The commands below assume an activated environment. In PowerShell, you can use `.\.venv\Scripts\nopcommerce.exe` in place of `nopcommerce`.
 
 ## Connection setup
 
@@ -94,7 +94,7 @@ For an existing sync project, pass its selected database configuration to `AutoD
 
 ## Review build 0.3.0rc1
 
-This section applies only to the separately distributed review wheel. Use a fresh environment in the directory containing the extracted wheel. The first command creates that environment on Windows.
+This section covers 0.3.0rc1. Use a fresh environment in the directory containing the extracted wheel. The first command creates that environment on Windows.
 
 ```powershell
 py -m venv .review
