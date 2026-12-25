@@ -1,5 +1,7 @@
 # PyNop user guide
 
+Install the `pynop-cli` distribution and run `pynop`. The `nopcommerce` alias still works. Reinstall after updating this checkout to create the new command. Older wheels may only provide `nopcommerce`.
+
 [README](../README.md) · [Connection setup](#connection-setup) · [Product inspection](#product-inspection) · [Python and ETL](#python-and-etl) · [Review build](#review-build-030rc1) · [Troubleshooting](#troubleshooting)
 
 ## Choose your installation
@@ -12,7 +14,7 @@ For this prerelease, start with the [installation instructions](../README.md#ins
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-nopcommerce --help
+pynop --help
 ```
 
 Check the installed distribution from the environment's Python interpreter.
@@ -21,7 +23,7 @@ Check the installed distribution from the environment's Python interpreter.
 python -m pip show pynop-cli
 ```
 
-The commands below assume an activated environment. In PowerShell, you can use `.\.venv\Scripts\nopcommerce.exe` in place of `nopcommerce`.
+The commands below assume an activated environment. In PowerShell, you can use `.\.venv\Scripts\pynop.exe` in place of `pynop`.
 
 ## Connection setup
 
@@ -46,10 +48,10 @@ The setting applies to the current shell and child processes. A scheduled task n
 
 | Command | Result |
 | --- | --- |
-| `nopcommerce ping` | Executes `SELECT 1`. Look for `OK`. |
-| `nopcommerce product list --limit 10` | Prints ten rows at most, ordered by product ID. Names are shortened to 50 characters. |
-| `nopcommerce product get-by-sku "ABC123"` | Prints all columns of one matching product. Missing SKUs produce `Not found` and exit code 1. |
-| `nopcommerce product --help` | Lists product subcommands. |
+| `pynop ping` | Executes `SELECT 1`. Look for `OK`. |
+| `pynop product list --limit 10` | Prints ten rows at most, ordered by product ID. Names are shortened to 50 characters. |
+| `pynop product get-by-sku "ABC123"` | Prints all columns of one matching product. Missing SKUs produce `Not found` and exit code 1. |
+| `pynop product --help` | Lists product subcommands. |
 
 Use a positive limit. Version 0.1.0 loads all products when the limit is omitted or zero. A successful ping confirms connectivity only. The product list also checks that the account can read the Product table.
 
@@ -99,7 +101,8 @@ This section covers 0.3.0rc1. Use a fresh environment in the directory containin
 ```powershell
 py -m venv .review
 .\.review\Scripts\python.exe -m pip install .\pynop_cli-0.3.0rc1-py3-none-any.whl
-$rc = ".\.review\Scripts\nopcommerce.exe"
+$rc = ".\.review\Scripts\pynop.exe"
+if (-not (Test-Path $rc)) { $rc = ".\.review\Scripts\nopcommerce.exe" }
 & $rc --version
 $env:NOP_DB_DSN = "DSN=CatalogReader;Trusted_Connection=yes;"
 & $rc ping

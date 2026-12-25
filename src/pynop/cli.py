@@ -17,7 +17,7 @@ def _limit(value):
 
 
 def _parser():
-    parser = argparse.ArgumentParser(prog="nopcommerce", description=__doc__)
+    parser = argparse.ArgumentParser(prog="pynop", description=__doc__)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("ping", help="Check SQL Server connectivity")

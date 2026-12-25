@@ -1,5 +1,7 @@
 # PyNop · pynop-cli
 
+Install the `pynop-cli` distribution and run `pynop`. The `nopcommerce` alias still works. Reinstall after updating this checkout to create the new command. Older wheels may only provide `nopcommerce`.
+
 Inspect a nopCommerce catalog from a terminal or query its SQL Server database from Python. Look up a SKU, export product summaries as JSON, or check connectivity before an ETL job starts.
 
 [PyPI](https://pypi.org/project/pynop-cli/) · [Source](https://github.com/mijisoft-studio/pynop) · [Release notes](https://github.com/mijisoft-studio/pynop/blob/release/0.3.0rc1/CHANGELOG.md)
@@ -10,8 +12,8 @@ For prerelease testing, use the exact version below once available on PyPI, or i
 
 ```console
 python -m pip install "pynop-cli==0.3.0rc1"
-nopcommerce --version
-nopcommerce schema --all --expect 4.80 --json
+pynop --version
+pynop schema --all --expect 4.80 --json
 ```
 
 Use the expected series of your staging database. The full check reads metadata
@@ -24,7 +26,7 @@ Use Python 3.9+ in a dedicated virtual environment. Install the Microsoft ODBC D
 
 ```console
 python -m pip install .
-nopcommerce --version
+pynop --version
 ```
 
 Run these commands from the repository root. An unpinned PyPI install may select an older stable version.
@@ -46,12 +48,12 @@ For example, with a configured DSN in PowerShell, run the following commands.
 
 ```powershell
 $env:NOP_DB_DSN = "CatalogReader"
-nopcommerce ping
-nopcommerce product list --limit 10
-nopcommerce product get-by-sku ABC123 --json
+pynop ping
+pynop product list --limit 10
+pynop product get-by-sku ABC123 --json
 ```
 
-On Linux or macOS, set `export NOP_DB_DSN=CatalogReader` first. Use `python -m pynop` in place of `nopcommerce` if your scripts directory is outside PATH.
+On Linux or macOS, set `export NOP_DB_DSN=CatalogReader` first. Use `python -m pynop` in place of `pynop` if your scripts directory is outside PATH.
 
 ## Command reference
 
@@ -87,7 +89,7 @@ For legacy integrations, `NopTool.set_dao(dao)` loads shared catalog caches. Kee
 
 ## Experimental Product compatibility
 
-Run `nopcommerce schema --json` with a read-only account on SQL Server 2016+.
+Run `pynop schema --json` with a read-only account on SQL Server 2016+.
 Only metadata is read. The [release comparison](docs/product-compatibility.md)
 explains why several series can match. A match checks names only. Test using a
 disposable staging database before enabling writes. Live SQL Server integration
@@ -114,13 +116,13 @@ This path bypasses nopCommerce events and caches, including NopTool caches.
 
 ## Categories, manufacturers, stores and mappings
 
-Use `nopcommerce schema --catalog` to check which releases match all seven tables.
+Use `pynop schema --catalog` to check which releases match all seven tables.
 The [catalog guide](docs/catalog-compatibility.md) lists version differences,
 mapping names and examples of opt-in writes. The same staging precautions apply.
 
 ## Pictures, attributes and specifications
 
-Run `nopcommerce schema --details --json` or `inspect_catalog(dao, details=True)`
+Run `pynop schema --details --json` or `inspect_catalog(dao, details=True)`
 for the extended check. CatalogWriter supports direct inserts and partial updates
 on these tables. For 4.70+ use separate picture links for attribute values and
 combinations. See the [table list and examples](docs/catalog-compatibility.md#pictures-attributes-and-specifications).

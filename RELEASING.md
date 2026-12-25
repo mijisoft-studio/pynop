@@ -20,4 +20,4 @@ version and release tag must agree. Never publish a candidate under a stable tag
 2. Review the pull request checks. Test the wheel in a fresh virtual environment with a read-only staging DSN. Run ping, list and a known SKU lookup.
 3. Merge to main. Create a stable GitHub Release from the reviewed commit with a tag matching the version, for example `v0.3.0`. Publishing the release initiates the upload.
 4. Review the Actions run and approve the environment if required. The workflow verifies the tag, checks the distributions and publishes the tested artifacts.
-5. Install the exact version from PyPI in a new environment and confirm `nopcommerce --version`. If upload fails, check PyPI for partially published files before retrying. Never reuse a published filename.
+5. Install the exact version from PyPI in a new environment and confirm `pynop --version`. If upload fails, check PyPI for partially published files before retrying. Never reuse a published filename.

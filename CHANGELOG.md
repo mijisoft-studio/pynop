@@ -2,6 +2,8 @@
 
 ## 0.3.0rc1
 
+- Use `pynop` for CLI commands. The `nopcommerce` alias remains available for existing scripts.
+
 - Added commerce reads, internal annotations and guarded stock updates with history.
 - Added schema --all and --expect, eight synthetic database profiles and a LocalDB CI job.
 - Capture SQL output before committing single-row writes and roll back failures.

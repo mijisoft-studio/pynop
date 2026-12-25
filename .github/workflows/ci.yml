@@ -32,7 +32,9 @@ jobs:
       - run: python -m pip check
       - run: python -c "import pyodbc, slugify, pynop"
       - run: python -m unittest discover -s tests -v
+      - run: pynop --version
       - run: nopcommerce --version
+      - run: pynop schema --help
 
   sqlserver:
     runs-on: windows-2022

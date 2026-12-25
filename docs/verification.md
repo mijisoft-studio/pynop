@@ -52,7 +52,7 @@ Use a read-only SQL account with metadata access for each store. For a single
 profile use the following command with its expected series.
 
 ```console
-nopcommerce schema --all --expect 4.80 --json
+pynop schema --all --expect 4.80 --json
 ```
 
 For all eight stores, set the read-only DSN variables PYNOP_STAGE_420 through

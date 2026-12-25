@@ -1,6 +1,6 @@
 # SQL Server catalog compatibility
 
-Run `nopcommerce schema --catalog --json` using a read-only account on SQL Server
+Run `pynop schema --catalog --json` using a read-only account on SQL Server
 2016 or later. The CLI queries sys.columns for each table and returns a common
 candidate list plus individual reports. Exit code 1 means no common series, missing
 metadata or a connection error. Check stderr for connection problems. The original
@@ -67,7 +67,7 @@ visibility after cache refresh. Restore the staging copy after testing.
 
 ## Pictures, attributes and specifications
 
-Run `nopcommerce schema --details --json` to include the seven core tables and
+Run `pynop schema --details --json` to include the seven core tables and
 14 additional table names. Only tables expected for a release are required.
 The check reads metadata only. It does not read image bytes or product XML.
 

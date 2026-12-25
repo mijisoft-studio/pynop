@@ -55,7 +55,7 @@ class DatabaseTests(unittest.TestCase):
         with self.assertRaises(SystemExit) as exit_code, redirect_stdout(io.StringIO()) as out:
             main(["--version"])
         self.assertEqual(exit_code.exception.code, 0)
-        self.assertIn(__version__, out.getvalue())
+        self.assertEqual(out.getvalue().strip(), f"pynop {__version__}")
         self.driver.connect.assert_not_called()
 
     def test_ping(self):
