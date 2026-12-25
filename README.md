@@ -1,5 +1,7 @@
 # PyNop
 
+Install the `pynop-cli` distribution and run `pynop`. The `nopcommerce` alias still works. Reinstall after updating this checkout to create the new command. Older wheels may only provide `nopcommerce`.
+
 **Python tools for nopCommerce on Microsoft SQL Server**
 
 Check connectivity before an ETL run, look up a product by SKU, or query catalog data from a Python script. PyNop connects directly to SQL Server through `pyodbc`.
@@ -10,7 +12,7 @@ Check connectivity before an ETL run, look up a product by SKU, or query catalog
 | --- | --- |
 | Python distribution | `pynop-cli` |
 | Python import | `pynop` |
-| Terminal command | `nopcommerce` |
+| Terminal command | `pynop` |
 
 ## Quick start on Windows
 
@@ -19,7 +21,7 @@ Install Python 3.9 or later and a Microsoft ODBC driver for SQL Server. Run thes
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\nopcommerce.exe --help
+.\.venv\Scripts\pynop.exe --help
 ```
 
 > [!WARNING]
@@ -29,7 +31,7 @@ Replace `CatalogReader` with a SQL Server DSN configured for Windows authenticat
 
 ```powershell
 $env:NOP_DB_DSN = "DSN=CatalogReader;Trusted_Connection=yes;"
-$nop = ".\.venv\Scripts\nopcommerce.exe"
+$nop = ".\.venv\Scripts\pynop.exe"
 & $nop ping
 & $nop product list --limit 10
 & $nop product get-by-sku "MY-SKU"

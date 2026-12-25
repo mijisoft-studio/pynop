@@ -28,6 +28,7 @@ dependencies = [
 dev = ["pytest>=6.0"]
 
 [project.scripts]
+pynop = "pynop.cli:main"
 nopcommerce = "pynop.cli:main"
 
 [tool.setuptools.packages.find]

@@ -1,5 +1,5 @@
 """
-CLI entry point for nopcommerce. Use config from env (NOP_DB_*).
+CLI entry point for pynop. Use config from env (NOP_DB_*).
 """
 import argparse
 import os
@@ -59,8 +59,9 @@ def cmd_product_list(args):
 
 
 def main():
-    print('Hello World')
-    parser = argparse.ArgumentParser(prog="nopcommerce", description="NopCommerce DB CLI")
+    parser = argparse.ArgumentParser(prog="pynop", description="NopCommerce DB CLI")
+    from pynop import __version__
+    parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
     sub = parser.add_subparsers(dest="command", help="Command")
 
     p_ping = sub.add_parser("ping", help="Test connection")
